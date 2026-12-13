@@ -31,7 +31,7 @@ Máy chấm chạy lại các hàm trong `starter/` của bài nộp trên bộ 
 
 Xem mô tả chi tiết tại [docs/STRETCH.md](docs/STRETCH.md):
 - **ST1 (+5):** Tự động chọn ngưỡng `min_iou` và `min_score` tối ưu từ tập kiểm tay 60 mẫu (`audit_mask`) thay vì đặt cố định.
-- **ST2 (+5):** Cài đặt **Adaptive Domain Randomization (ADR)** hoặc chọn mẫu khó (*hard-example mining*) trên kho dữ liệu tổng hợp để đạt cùng Recall đêm mưa với ít hơn 40 % số mẫu tổng hợp.
+- **ST2 (+5):** Viết `stretch/hard_mining.py` chấm điểm độ bất định của `det-v1` trên kho dữ liệu tổng hợp đã làm sạch, chỉ giữ lại 50 % mẫu gần biên quyết định nhất (`|p - 0.5|` nhỏ nhất), rồi so sánh đường cong trộn `α` giữa *chọn ngẫu nhiên 50 %* và *hard-mining 50 %* ở cùng ngân sách.
 
 ## Các trường hợp bị 0 điểm / không công nhận bài nộp
 
