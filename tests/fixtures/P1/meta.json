@@ -1,0 +1,9 @@
+{
+  "mshv": "P1",
+  "generator_version": "t4d27-v1.0",
+  "files_sha256": {
+    "real_pool.npz": "aca5953b220cd86ace89c60e672a1d041f9f7f234bda7283359c74dfffa9400e",
+    "gen_pool.npz": "aba941329dadcc32917dcb83ecc02960e1ecb4074bd292eb6cffb033671f47cc",
+    "sim_pool.npz": "d95f0be7c52b2e37b2702588147a76f0db2b46e22ecfe72ddea0a8a271d98860"
+  }
+}

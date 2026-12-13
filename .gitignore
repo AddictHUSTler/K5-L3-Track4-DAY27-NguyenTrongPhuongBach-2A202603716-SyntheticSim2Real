@@ -1,0 +1,9 @@
+.venv/
+.work/
+runs/
+.cache/
+.pytest_cache/
+__pycache__/
+*.pyc
+data/my_data/
+results/score_public.json
