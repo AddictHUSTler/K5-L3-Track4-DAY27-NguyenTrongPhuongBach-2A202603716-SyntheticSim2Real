@@ -4,7 +4,7 @@
 
 ## D · Điểm máy chấm (70 điểm)
 
-Máy chấm chạy lại các hàm trong `starter/` của bài nộp trên bộ kiểm thử ẩn và 5 gói dữ liệu ẩn `H1–H5` (không tin các tệp có sẵn trong `results/`). Học viên chạy `python evaluate.py` để tự kiểm tra trên hai bộ fixture công khai `P1, P2`.
+Máy chấm chạy lại các hàm trong `starter/` của bài nộp trên bộ kiểm thử ẩn và 5 gói dữ liệu ẩn `H1–H5` (không tin các tệp có sẵn trong `results/`). Riêng thử thách mở `build_v2_recipe` (15 điểm) chấm trên gói Release Pack `E1–E5` do giảng viên phát cuối buổi. Bạn chạy `python evaluate.py` để tự kiểm tra trên hai bộ dữ liệu kiểm thử mẫu (fixture) công khai `P1, P2`.
 
 | Dòng | Tiêu chí | Điểm | Cách chấm |
 |---|---|---|---|
@@ -15,7 +15,7 @@ Máy chấm chạy lại các hàm trong `starter/` của bài nộp trên bộ 
 | **R5** | CP5 (`mixing.py`): `make_same_budget_mix` (3), `select_mix_ratio` (3), `calibrate_decision_threshold` (4), **Thử thách mở `build_v2_recipe` chấm phân bậc liên tục trên gói Release Pack cuối buổi `E1–E5` (15)** | **25** | chạy `evaluate.py --pack t4d27-final-eval-pack.zip` |
 | **R6** | Đã phát hiện và sửa đúng 4 lỗi cài sẵn `B1`–`B4`, mỗi lỗi 2 điểm | **8** | chạy lại hàm trực tiếp |
 
-- Khi chấm chính thức bằng grader ẩn, ba hàm `B1–B3` và các bước tiền xử lý của CP2–CP4 được cô lập khi chấm sang dòng khác để một lỗi không bị trừ điểm kép.
+- Khi chấm chính thức bằng grader ẩn, bốn hàm `B1–B4` và các bước tiền xử lý của CP2–CP5 được chấm cô lập, để một lỗi ở dòng này không bị trừ điểm kép sang dòng khác.
 
 ## J · Điểm giảng viên chấm (30 điểm)
 
@@ -33,7 +33,7 @@ Xem mô tả chi tiết tại [docs/STRETCH.md](docs/STRETCH.md):
 - **ST1 (+5):** Tự động chọn ngưỡng `min_iou` và `min_score` tối ưu từ tập kiểm tay 60 mẫu (`audit_mask`) thay vì đặt cố định.
 - **ST2 (+5):** Cài đặt **Adaptive Domain Randomization (ADR)** hoặc chọn mẫu khó (*hard-example mining*) trên kho dữ liệu tổng hợp để đạt cùng Recall đêm mưa với ít hơn 40 % số mẫu tổng hợp.
 
-## Các trường hợp bị trượt (xét riêng ngoài thang điểm)
+## Các trường hợp bị 0 điểm / không công nhận bài nộp
 
 - Sửa bất kỳ tệp nào nằm trong `FROZEN.sha256`.
 - Hard-code kết quả hoặc làm giả tệp trong `results/` (không khớp khi chạy lại mã `starter/`).

@@ -5,9 +5,9 @@
 - `MSHV.txt`
 - `starter/audit.py`: `optimism_gap` (sửa `B1`), `slice_metrics`, `check_scene_leakage`, `group_scene_split`
 - `starter/label_trust.py`: `box_area` (sửa `B2`), `box_iou`, `filter_label_trust`, `audit_filter_quality`
-- `starter/curation.py`: `cosine_sim_matrix`, `dedup_and_decontaminate`, `effective_sample_size`
-- `starter/sim_adapt.py`: `channel_mean_std` (sửa `B3`), `estimate_real_gap`, `apply_targeted_dr`
-- `starter/mixing.py`: `make_same_budget_mix`, `select_mix_ratio`
+- `starter/curation.py`: `cosine_sim_matrix`, `dedup_and_decontaminate`, `effective_sample_size`, `select_informative_budget`
+- `starter/sim_adapt.py`: `channel_mean_std` (sửa `B3`), `sanitize_sim_pool`, `estimate_real_gap`, `apply_targeted_dr`
+- `starter/mixing.py`: `expected_calibration_error` (sửa `B4`), `make_same_budget_mix`, `select_mix_ratio`, `calibrate_decision_threshold`, và thử thách mở `build_v2_recipe`
 - `submission/REPORT.md`, `submission/REFLECTION.md`
 
 ## 2. Mã thoát CLI (`run.py` và `evaluate.py`)

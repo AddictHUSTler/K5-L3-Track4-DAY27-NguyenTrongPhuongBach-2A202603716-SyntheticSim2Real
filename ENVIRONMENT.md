@@ -6,5 +6,5 @@
 | `numpy` | `2.4.6` |
 | `matplotlib` | `3.11.2` |
 | `pytest` | `8.4.2` |
-| Kết nối mạng / API key | Không sử dụng (`conftest.py` khoá socket và xoá các biến khoá API trong lúc chạy test) |
+| Kết nối mạng / API key | Không sử dụng (khi chạy test, `conftest.py` tự chặn kết nối mạng và bỏ qua các biến API key) |
 | Phần cứng | CPU laptop tiêu chuẩn; `python run.py all` chạy dưới 3 giây |

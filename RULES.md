@@ -2,7 +2,7 @@
 
 ## 1. Tệp được phép sửa và tệp đóng băng
 
-- **Được phép sửa:** `MSHV.txt`, các tệp trong `starter/` (`audit.py`, `label_trust.py`, `curation.py`, `sim_adapt.py`, `mixing.py`), các tệp báo cáo trong `submission/` (`REPORT.md`, `REFLECTION.md`), và thư mục `stretch/` (nếu làm phần mở rộng).
+- **Được phép sửa:** `MSHV.txt`, các tệp trong `starter/` (`audit.py`, `label_trust.py`, `curation.py`, `sim_adapt.py`, `mixing.py`), các tệp báo cáo trong `submission/` (`REPORT.md`, `REFLECTION.md`), thư mục `stretch/` và `submission/STRETCH.md` (nếu làm phần mở rộng).
 - **Không được sửa (FROZEN):** Toàn bộ các tệp có mặt trong `FROZEN.sha256` (`lib/*`, `data/generate.py`, `run.py`, `evaluate.py`, `tests/*`, `pyproject.toml`, `uv.lock`, `requirements.lock`, `Makefile`, `REPORT_TEMPLATE.md`, `REFLECTION_TEMPLATE.md`).
 
 ## 2. Quy định sử dụng công cụ AI
