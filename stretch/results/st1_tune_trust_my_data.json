@@ -1,0 +1,1310 @@
+{
+  "data": "my_data",
+  "min_precision": 0.98,
+  "best": {
+    "min_iou": 0.5,
+    "min_score": 0.5,
+    "kept": 426,
+    "kept_in_audit": 40,
+    "clean_precision_kept": 1.0,
+    "plateau_size": 72,
+    "plateau_iou_range": [
+      0.3,
+      0.65
+    ],
+    "plateau_score_range": [
+      0.3,
+      0.7
+    ]
+  },
+  "fixed_default": {
+    "min_iou": 0.6,
+    "min_score": 0.55,
+    "curated_gen": 312,
+    "selected_alpha": 0.3,
+    "night_rain_recall": 0.933333,
+    "day_clear_f1": 0.955801,
+    "sweep": [
+      {
+        "alpha": 0.0,
+        "night_rain_recall": 0.616667,
+        "day_clear_recall": 0.988889,
+        "day_clear_f1": 0.978022
+      },
+      {
+        "alpha": 0.1,
+        "night_rain_recall": 0.866667,
+        "day_clear_recall": 0.972222,
+        "day_clear_f1": 0.966851
+      },
+      {
+        "alpha": 0.2,
+        "night_rain_recall": 0.916667,
+        "day_clear_recall": 0.961111,
+        "day_clear_f1": 0.961111
+      },
+      {
+        "alpha": 0.3,
+        "night_rain_recall": 0.933333,
+        "day_clear_recall": 0.961111,
+        "day_clear_f1": 0.955801
+      },
+      {
+        "alpha": 0.45,
+        "night_rain_recall": 0.983333,
+        "day_clear_recall": 0.938889,
+        "day_clear_f1": 0.931129
+      },
+      {
+        "alpha": 0.65,
+        "night_rain_recall": 1.0,
+        "day_clear_recall": 0.9,
+        "day_clear_f1": 0.892562
+      },
+      {
+        "alpha": 0.85,
+        "night_rain_recall": 1.0,
+        "day_clear_recall": 0.838889,
+        "day_clear_f1": 0.82967
+      }
+    ]
+  },
+  "tuned": {
+    "min_iou": 0.5,
+    "min_score": 0.5,
+    "curated_gen": 312,
+    "selected_alpha": 0.3,
+    "night_rain_recall": 0.933333,
+    "day_clear_f1": 0.955801,
+    "sweep": [
+      {
+        "alpha": 0.0,
+        "night_rain_recall": 0.616667,
+        "day_clear_recall": 0.988889,
+        "day_clear_f1": 0.978022
+      },
+      {
+        "alpha": 0.1,
+        "night_rain_recall": 0.866667,
+        "day_clear_recall": 0.972222,
+        "day_clear_f1": 0.966851
+      },
+      {
+        "alpha": 0.2,
+        "night_rain_recall": 0.916667,
+        "day_clear_recall": 0.961111,
+        "day_clear_f1": 0.961111
+      },
+      {
+        "alpha": 0.3,
+        "night_rain_recall": 0.933333,
+        "day_clear_recall": 0.961111,
+        "day_clear_f1": 0.955801
+      },
+      {
+        "alpha": 0.45,
+        "night_rain_recall": 0.983333,
+        "day_clear_recall": 0.938889,
+        "day_clear_f1": 0.931129
+      },
+      {
+        "alpha": 0.65,
+        "night_rain_recall": 1.0,
+        "day_clear_recall": 0.9,
+        "day_clear_f1": 0.892562
+      },
+      {
+        "alpha": 0.85,
+        "night_rain_recall": 1.0,
+        "day_clear_recall": 0.838889,
+        "day_clear_f1": 0.82967
+      }
+    ]
+  },
+  "night_rain_recall_delta": 0.0,
+  "grid": [
+    {
+      "min_iou": 0.3,
+      "min_score": 0.3,
+      "kept": 426,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.3,
+      "min_score": 0.35,
+      "kept": 426,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.3,
+      "min_score": 0.4,
+      "kept": 426,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.3,
+      "min_score": 0.45,
+      "kept": 426,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.3,
+      "min_score": 0.5,
+      "kept": 426,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.3,
+      "min_score": 0.55,
+      "kept": 426,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.3,
+      "min_score": 0.6,
+      "kept": 426,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.3,
+      "min_score": 0.65,
+      "kept": 426,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.3,
+      "min_score": 0.7,
+      "kept": 426,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.3,
+      "min_score": 0.75,
+      "kept": 390,
+      "kept_in_audit": 34,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.3,
+      "min_score": 0.8,
+      "kept": 305,
+      "kept_in_audit": 24,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.3,
+      "min_score": 0.85,
+      "kept": 237,
+      "kept_in_audit": 19,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.3,
+      "min_score": 0.9,
+      "kept": 149,
+      "kept_in_audit": 17,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.35,
+      "min_score": 0.3,
+      "kept": 426,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.35,
+      "min_score": 0.35,
+      "kept": 426,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.35,
+      "min_score": 0.4,
+      "kept": 426,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.35,
+      "min_score": 0.45,
+      "kept": 426,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.35,
+      "min_score": 0.5,
+      "kept": 426,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.35,
+      "min_score": 0.55,
+      "kept": 426,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.35,
+      "min_score": 0.6,
+      "kept": 426,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.35,
+      "min_score": 0.65,
+      "kept": 426,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.35,
+      "min_score": 0.7,
+      "kept": 426,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.35,
+      "min_score": 0.75,
+      "kept": 390,
+      "kept_in_audit": 34,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.35,
+      "min_score": 0.8,
+      "kept": 305,
+      "kept_in_audit": 24,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.35,
+      "min_score": 0.85,
+      "kept": 237,
+      "kept_in_audit": 19,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.35,
+      "min_score": 0.9,
+      "kept": 149,
+      "kept_in_audit": 17,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.4,
+      "min_score": 0.3,
+      "kept": 426,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.4,
+      "min_score": 0.35,
+      "kept": 426,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.4,
+      "min_score": 0.4,
+      "kept": 426,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.4,
+      "min_score": 0.45,
+      "kept": 426,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.4,
+      "min_score": 0.5,
+      "kept": 426,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.4,
+      "min_score": 0.55,
+      "kept": 426,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.4,
+      "min_score": 0.6,
+      "kept": 426,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.4,
+      "min_score": 0.65,
+      "kept": 426,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.4,
+      "min_score": 0.7,
+      "kept": 426,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.4,
+      "min_score": 0.75,
+      "kept": 390,
+      "kept_in_audit": 34,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.4,
+      "min_score": 0.8,
+      "kept": 305,
+      "kept_in_audit": 24,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.4,
+      "min_score": 0.85,
+      "kept": 237,
+      "kept_in_audit": 19,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.4,
+      "min_score": 0.9,
+      "kept": 149,
+      "kept_in_audit": 17,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.45,
+      "min_score": 0.3,
+      "kept": 426,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.45,
+      "min_score": 0.35,
+      "kept": 426,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.45,
+      "min_score": 0.4,
+      "kept": 426,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.45,
+      "min_score": 0.45,
+      "kept": 426,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.45,
+      "min_score": 0.5,
+      "kept": 426,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.45,
+      "min_score": 0.55,
+      "kept": 426,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.45,
+      "min_score": 0.6,
+      "kept": 426,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.45,
+      "min_score": 0.65,
+      "kept": 426,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.45,
+      "min_score": 0.7,
+      "kept": 426,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.45,
+      "min_score": 0.75,
+      "kept": 390,
+      "kept_in_audit": 34,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.45,
+      "min_score": 0.8,
+      "kept": 305,
+      "kept_in_audit": 24,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.45,
+      "min_score": 0.85,
+      "kept": 237,
+      "kept_in_audit": 19,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.45,
+      "min_score": 0.9,
+      "kept": 149,
+      "kept_in_audit": 17,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.5,
+      "min_score": 0.3,
+      "kept": 426,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.5,
+      "min_score": 0.35,
+      "kept": 426,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.5,
+      "min_score": 0.4,
+      "kept": 426,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.5,
+      "min_score": 0.45,
+      "kept": 426,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.5,
+      "min_score": 0.5,
+      "kept": 426,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.5,
+      "min_score": 0.55,
+      "kept": 426,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.5,
+      "min_score": 0.6,
+      "kept": 426,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.5,
+      "min_score": 0.65,
+      "kept": 426,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.5,
+      "min_score": 0.7,
+      "kept": 426,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.5,
+      "min_score": 0.75,
+      "kept": 390,
+      "kept_in_audit": 34,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.5,
+      "min_score": 0.8,
+      "kept": 305,
+      "kept_in_audit": 24,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.5,
+      "min_score": 0.85,
+      "kept": 237,
+      "kept_in_audit": 19,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.5,
+      "min_score": 0.9,
+      "kept": 149,
+      "kept_in_audit": 17,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.55,
+      "min_score": 0.3,
+      "kept": 426,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.55,
+      "min_score": 0.35,
+      "kept": 426,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.55,
+      "min_score": 0.4,
+      "kept": 426,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.55,
+      "min_score": 0.45,
+      "kept": 426,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.55,
+      "min_score": 0.5,
+      "kept": 426,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.55,
+      "min_score": 0.55,
+      "kept": 426,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.55,
+      "min_score": 0.6,
+      "kept": 426,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.55,
+      "min_score": 0.65,
+      "kept": 426,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.55,
+      "min_score": 0.7,
+      "kept": 426,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.55,
+      "min_score": 0.75,
+      "kept": 390,
+      "kept_in_audit": 34,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.55,
+      "min_score": 0.8,
+      "kept": 305,
+      "kept_in_audit": 24,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.55,
+      "min_score": 0.85,
+      "kept": 237,
+      "kept_in_audit": 19,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.55,
+      "min_score": 0.9,
+      "kept": 149,
+      "kept_in_audit": 17,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.6,
+      "min_score": 0.3,
+      "kept": 426,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.6,
+      "min_score": 0.35,
+      "kept": 426,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.6,
+      "min_score": 0.4,
+      "kept": 426,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.6,
+      "min_score": 0.45,
+      "kept": 426,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.6,
+      "min_score": 0.5,
+      "kept": 426,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.6,
+      "min_score": 0.55,
+      "kept": 426,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.6,
+      "min_score": 0.6,
+      "kept": 426,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.6,
+      "min_score": 0.65,
+      "kept": 426,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.6,
+      "min_score": 0.7,
+      "kept": 426,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.6,
+      "min_score": 0.75,
+      "kept": 390,
+      "kept_in_audit": 34,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.6,
+      "min_score": 0.8,
+      "kept": 305,
+      "kept_in_audit": 24,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.6,
+      "min_score": 0.85,
+      "kept": 237,
+      "kept_in_audit": 19,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.6,
+      "min_score": 0.9,
+      "kept": 149,
+      "kept_in_audit": 17,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.65,
+      "min_score": 0.3,
+      "kept": 426,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.65,
+      "min_score": 0.35,
+      "kept": 426,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.65,
+      "min_score": 0.4,
+      "kept": 426,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.65,
+      "min_score": 0.45,
+      "kept": 426,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.65,
+      "min_score": 0.5,
+      "kept": 426,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.65,
+      "min_score": 0.55,
+      "kept": 426,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.65,
+      "min_score": 0.6,
+      "kept": 426,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.65,
+      "min_score": 0.65,
+      "kept": 426,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.65,
+      "min_score": 0.7,
+      "kept": 426,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.65,
+      "min_score": 0.75,
+      "kept": 390,
+      "kept_in_audit": 34,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.65,
+      "min_score": 0.8,
+      "kept": 305,
+      "kept_in_audit": 24,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.65,
+      "min_score": 0.85,
+      "kept": 237,
+      "kept_in_audit": 19,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.65,
+      "min_score": 0.9,
+      "kept": 149,
+      "kept_in_audit": 17,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.7,
+      "min_score": 0.3,
+      "kept": 425,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.7,
+      "min_score": 0.35,
+      "kept": 425,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.7,
+      "min_score": 0.4,
+      "kept": 425,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.7,
+      "min_score": 0.45,
+      "kept": 425,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.7,
+      "min_score": 0.5,
+      "kept": 425,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.7,
+      "min_score": 0.55,
+      "kept": 425,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.7,
+      "min_score": 0.6,
+      "kept": 425,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.7,
+      "min_score": 0.65,
+      "kept": 425,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.7,
+      "min_score": 0.7,
+      "kept": 425,
+      "kept_in_audit": 40,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.7,
+      "min_score": 0.75,
+      "kept": 389,
+      "kept_in_audit": 34,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.7,
+      "min_score": 0.8,
+      "kept": 304,
+      "kept_in_audit": 24,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.7,
+      "min_score": 0.85,
+      "kept": 236,
+      "kept_in_audit": 19,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.7,
+      "min_score": 0.9,
+      "kept": 149,
+      "kept_in_audit": 17,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.75,
+      "min_score": 0.3,
+      "kept": 423,
+      "kept_in_audit": 39,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.75,
+      "min_score": 0.35,
+      "kept": 423,
+      "kept_in_audit": 39,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.75,
+      "min_score": 0.4,
+      "kept": 423,
+      "kept_in_audit": 39,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.75,
+      "min_score": 0.45,
+      "kept": 423,
+      "kept_in_audit": 39,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.75,
+      "min_score": 0.5,
+      "kept": 423,
+      "kept_in_audit": 39,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.75,
+      "min_score": 0.55,
+      "kept": 423,
+      "kept_in_audit": 39,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.75,
+      "min_score": 0.6,
+      "kept": 423,
+      "kept_in_audit": 39,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.75,
+      "min_score": 0.65,
+      "kept": 423,
+      "kept_in_audit": 39,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.75,
+      "min_score": 0.7,
+      "kept": 423,
+      "kept_in_audit": 39,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.75,
+      "min_score": 0.75,
+      "kept": 388,
+      "kept_in_audit": 34,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.75,
+      "min_score": 0.8,
+      "kept": 304,
+      "kept_in_audit": 24,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.75,
+      "min_score": 0.85,
+      "kept": 236,
+      "kept_in_audit": 19,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.75,
+      "min_score": 0.9,
+      "kept": 149,
+      "kept_in_audit": 17,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.8,
+      "min_score": 0.3,
+      "kept": 390,
+      "kept_in_audit": 34,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.8,
+      "min_score": 0.35,
+      "kept": 390,
+      "kept_in_audit": 34,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.8,
+      "min_score": 0.4,
+      "kept": 390,
+      "kept_in_audit": 34,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.8,
+      "min_score": 0.45,
+      "kept": 390,
+      "kept_in_audit": 34,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.8,
+      "min_score": 0.5,
+      "kept": 390,
+      "kept_in_audit": 34,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.8,
+      "min_score": 0.55,
+      "kept": 390,
+      "kept_in_audit": 34,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.8,
+      "min_score": 0.6,
+      "kept": 390,
+      "kept_in_audit": 34,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.8,
+      "min_score": 0.65,
+      "kept": 390,
+      "kept_in_audit": 34,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.8,
+      "min_score": 0.7,
+      "kept": 390,
+      "kept_in_audit": 34,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.8,
+      "min_score": 0.75,
+      "kept": 358,
+      "kept_in_audit": 29,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.8,
+      "min_score": 0.8,
+      "kept": 275,
+      "kept_in_audit": 20,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.8,
+      "min_score": 0.85,
+      "kept": 211,
+      "kept_in_audit": 15,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.8,
+      "min_score": 0.9,
+      "kept": 127,
+      "kept_in_audit": 13,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.85,
+      "min_score": 0.3,
+      "kept": 305,
+      "kept_in_audit": 23,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.85,
+      "min_score": 0.35,
+      "kept": 305,
+      "kept_in_audit": 23,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.85,
+      "min_score": 0.4,
+      "kept": 305,
+      "kept_in_audit": 23,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.85,
+      "min_score": 0.45,
+      "kept": 305,
+      "kept_in_audit": 23,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.85,
+      "min_score": 0.5,
+      "kept": 305,
+      "kept_in_audit": 23,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.85,
+      "min_score": 0.55,
+      "kept": 305,
+      "kept_in_audit": 23,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.85,
+      "min_score": 0.6,
+      "kept": 305,
+      "kept_in_audit": 23,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.85,
+      "min_score": 0.65,
+      "kept": 305,
+      "kept_in_audit": 23,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.85,
+      "min_score": 0.7,
+      "kept": 305,
+      "kept_in_audit": 23,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.85,
+      "min_score": 0.75,
+      "kept": 277,
+      "kept_in_audit": 18,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.85,
+      "min_score": 0.8,
+      "kept": 210,
+      "kept_in_audit": 11,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.85,
+      "min_score": 0.85,
+      "kept": 159,
+      "kept_in_audit": 8,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.85,
+      "min_score": 0.9,
+      "kept": 99,
+      "kept_in_audit": 8,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.9,
+      "min_score": 0.3,
+      "kept": 141,
+      "kept_in_audit": 9,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.9,
+      "min_score": 0.35,
+      "kept": 141,
+      "kept_in_audit": 9,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.9,
+      "min_score": 0.4,
+      "kept": 141,
+      "kept_in_audit": 9,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.9,
+      "min_score": 0.45,
+      "kept": 141,
+      "kept_in_audit": 9,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.9,
+      "min_score": 0.5,
+      "kept": 141,
+      "kept_in_audit": 9,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.9,
+      "min_score": 0.55,
+      "kept": 141,
+      "kept_in_audit": 9,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.9,
+      "min_score": 0.6,
+      "kept": 141,
+      "kept_in_audit": 9,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.9,
+      "min_score": 0.65,
+      "kept": 141,
+      "kept_in_audit": 9,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.9,
+      "min_score": 0.7,
+      "kept": 141,
+      "kept_in_audit": 9,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.9,
+      "min_score": 0.75,
+      "kept": 126,
+      "kept_in_audit": 6,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.9,
+      "min_score": 0.8,
+      "kept": 93,
+      "kept_in_audit": 3,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.9,
+      "min_score": 0.85,
+      "kept": 66,
+      "kept_in_audit": 2,
+      "clean_precision_kept": 1.0
+    },
+    {
+      "min_iou": 0.9,
+      "min_score": 0.9,
+      "kept": 44,
+      "kept_in_audit": 2,
+      "clean_precision_kept": 1.0
+    }
+  ]
+}
