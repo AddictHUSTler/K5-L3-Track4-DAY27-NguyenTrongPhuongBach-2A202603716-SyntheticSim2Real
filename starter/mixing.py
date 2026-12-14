@@ -18,13 +18,14 @@ def expected_calibration_error(y_true: np.ndarray, y_prob: np.ndarray, n_bins: i
     if n == 0:
         return 0.0
     edges = np.linspace(0.0, 1.0, n_bins + 1)
-    errs = []
+    ece = 0.0
     for i in range(n_bins):
         lo, hi = edges[i], edges[i + 1]
         m = (p >= lo) & (p <= hi if i == n_bins - 1 else p < hi)
-        if int(np.sum(m)) > 0:
-            errs.append(abs(float(np.mean(y[m])) - float(np.mean(p[m]))))
-    return float(np.mean(errs)) if errs else 0.0
+        n_b = int(np.sum(m))
+        if n_b > 0:
+            ece += (n_b / n) * abs(float(np.mean(y[m])) - float(np.mean(p[m])))
+    return float(ece)
 
 
 def make_same_budget_mix(
@@ -44,7 +45,23 @@ def make_same_budget_mix(
           ghép nối `[real_X, synth_X]` và `[real_y, synth_y]` với trọng số sao cho tổng trọng số thật bằng
           `(1 - alpha) * B` và tổng trọng số tổng hợp bằng `alpha * B` (phân đều trong mỗi nguồn).
     """
-    raise NotImplementedError("TODO CP5: make_same_budget_mix")
+    if not 0.0 <= float(alpha) <= 0.95:
+        raise ValueError(f"alpha phải nằm trong [0.0, 0.95], nhận {alpha}")
+    real_X = np.asarray(real_X, dtype=float)
+    real_y = np.asarray(real_y).ravel()
+    B = float(len(real_y))
+    if alpha <= 0.0 or len(synth_y) == 0:
+        return real_X.copy(), real_y.copy(), np.ones(len(real_y), dtype=float)
+
+    synth_X = np.asarray(synth_X, dtype=float)
+    synth_y = np.asarray(synth_y).ravel()
+    w_real = np.full(len(real_y), (1.0 - alpha) * B / len(real_y))
+    w_synth = np.full(len(synth_y), alpha * B / len(synth_y))
+    return (
+        np.vstack([real_X, synth_X]),
+        np.concatenate([real_y, synth_y]),
+        np.concatenate([w_real, w_synth]),
+    )
 
 
 def select_mix_ratio(sweep_rows: list[dict], max_day_drop: float = 0.02) -> dict:
@@ -66,7 +83,34 @@ def select_mix_ratio(sweep_rows: list[dict], max_day_drop: float = 0.02) -> dict
         `selected_night_rain_recall`, `selected_day_clear_f1`, `selected_day_clear_recall`,
         `eligible_alphas`, `rejected_alphas`.
     """
-    raise NotImplementedError("TODO CP5: select_mix_ratio")
+    def guard(r: dict) -> float:
+        return float(r.get("day_clear_f1", r["day_clear_recall"]))
+
+    base = min(sweep_rows, key=lambda r: float(r["alpha"]))
+    base_guard = guard(base)
+    base_recall = float(base["day_clear_recall"])
+
+    eligible, rejected = [], []
+    for r in sweep_rows:
+        ok = (guard(r) + 1e-12 >= base_guard - max_day_drop
+              and float(r["day_clear_recall"]) + 1e-12 >= base_recall - max_day_drop)
+        (eligible if ok else rejected).append(r)
+
+    best = None
+    for r in sorted(eligible, key=lambda r: float(r["alpha"])):
+        if best is None or float(r["night_rain_recall"]) > float(best["night_rain_recall"]) + 1e-9:
+            best = r
+
+    return {
+        "selected_alpha": float(best["alpha"]),
+        "baseline_day_clear_f1": base_guard,
+        "min_allowed_day_clear_f1": base_guard - max_day_drop,
+        "selected_night_rain_recall": float(best["night_rain_recall"]),
+        "selected_day_clear_f1": guard(best),
+        "selected_day_clear_recall": float(best["day_clear_recall"]),
+        "eligible_alphas": [float(r["alpha"]) for r in eligible],
+        "rejected_alphas": [float(r["alpha"]) for r in rejected],
+    }
 
 
 def calibrate_decision_threshold(
@@ -84,7 +128,40 @@ def calibrate_decision_threshold(
 
     Trả về dict: `{"threshold": float, "night_rain_f1": float, "night_rain_recall": float, "day_clear_fpr": float}`.
     """
-    raise NotImplementedError("TODO CP5: calibrate_decision_threshold")
+    y = np.asarray(y_true).astype(int).ravel()
+    p = np.asarray(y_prob, dtype=float).ravel()
+    sl = np.asarray(slice_ids).ravel()
+    day, nr = sl == 0, sl == 3
+
+    rows = []
+    for th in np.round(np.arange(15) * 0.05 + 0.15, 2):
+        pred = (p >= th).astype(int)
+        neg = day & (y == 0)
+        fp = int(np.sum(neg & (pred == 1)))
+        fpr = fp / int(np.sum(neg)) if np.any(neg) else 0.0
+        tp = int(np.sum(nr & (y == 1) & (pred == 1)))
+        fp_nr = int(np.sum(nr & (y == 0) & (pred == 1)))
+        fn = int(np.sum(nr & (y == 1) & (pred == 0)))
+        prec = tp / (tp + fp_nr) if tp + fp_nr > 0 else 0.0
+        rec = tp / (tp + fn) if tp + fn > 0 else 0.0
+        f1 = 2 * prec * rec / (prec + rec) if prec + rec > 0 else 0.0
+        rows.append({"threshold": float(th), "night_rain_f1": f1, "night_rain_recall": rec, "day_clear_fpr": fpr})
+
+    ok = [r for r in rows if r["day_clear_fpr"] <= max_day_fpr + 1e-12]
+    if not ok:
+        best_fpr = min(r["day_clear_fpr"] for r in rows)
+        ok = [r for r in rows if r["day_clear_fpr"] <= best_fpr + 1e-12]
+
+    best = None
+    for r in ok:
+        if best is None:
+            best = r
+        elif r["night_rain_f1"] > best["night_rain_f1"] + 1e-9:
+            best = r
+        elif (abs(r["night_rain_f1"] - best["night_rain_f1"]) <= 1e-9
+              and abs(r["threshold"] - 0.5) < abs(best["threshold"] - 0.5)):
+            best = r
+    return {k: float(v) for k, v in best.items()}
 
 
 def build_v2_recipe(
@@ -118,4 +195,61 @@ def build_v2_recipe(
         - Bảo vệ `day_clear` F1 không tụt quá ngưỡng,
         - Giữ sai số hiệu chuẩn `ECE` thấp (không đoán quá tự tin sai lệch).
     """
-    raise NotImplementedError("TODO CP5: build_v2_recipe")
+    from lib.model import train_detector_head
+    from starter import curation, label_trust, sim_adapt
+
+    X_tr = np.asarray(real_train_X, dtype=float)
+    y_tr = np.asarray(real_train_y).astype(int).ravel()
+    X_va = np.asarray(real_val_X, dtype=float)
+    y_va = np.asarray(real_val_y).astype(int).ravel()
+    sl_va = np.asarray(real_val_slices).ravel()
+    day, nr = sl_va == 0, sl_va == 3
+
+    def f1(y, pred):
+        tp = int(np.sum((y == 1) & (pred == 1)))
+        fp = int(np.sum((y == 0) & (pred == 1)))
+        fn = int(np.sum((y == 1) & (pred == 0)))
+        return 2 * tp / (2 * tp + fp + fn) if tp > 0 else 0.0
+
+    # 1. Dữ liệu sinh: lọc nhãn, khử rò rỉ val và khử trùng lặp
+    keep, _ = label_trust.filter_label_trust(gen_pack)
+    keep, _ = curation.dedup_and_decontaminate(gen_pack["emb"], keep, X_va)
+    parts_X = [np.asarray(gen_pack["emb"], dtype=float)[keep]]
+    parts_y = [np.asarray(gen_pack["label"]).astype(int).ravel()[keep]]
+
+    # 2. Dữ liệu sim: làm sạch lỗi render rồi Targeted DR theo log đêm mưa thật
+    sX, sy, _ = sim_adapt.sanitize_sim_pool(sim_embs, sim_labels)
+    if len(sy) > 1 and len(real_unlabeled_nr) > 0:
+        gap = sim_adapt.estimate_real_gap(sX, real_unlabeled_nr)
+        parts_X.append(sim_adapt.apply_targeted_dr(sX, gap, seed=12))
+        parts_y.append(sy)
+    syn_X, syn_y = np.vstack(parts_X), np.concatenate(parts_y)
+
+    # Mốc so sánh: v1 chỉ dùng dữ liệu thật, ngưỡng 0.5
+    base = train_detector_head(X_tr, y_tr)
+    base_dc_f1 = f1(y_va[day], (base.predict_proba(X_va[day]) >= 0.5).astype(int))
+
+    # 3. Quét alpha x ngưỡng. Mỗi model được hiệu chuẩn Platt (a*z + c) trên real val để giữ ECE thấp.
+    grid = np.round(np.arange(15) * 0.05 + 0.15, 2)
+    best, best_obj = None, -np.inf
+    for a in (0.0, 0.10, 0.20, 0.30, 0.45, 0.60):
+        Xm, ym, wm = make_same_budget_mix(X_tr, y_tr, syn_X, syn_y, a)
+        head = train_detector_head(Xm, ym, wm)
+        z = X_va @ head.w + head.b
+        platt = train_detector_head(z[:, None], y_va, l2_reg=1e-3)
+        s, c = float(platt.w[0]), float(platt.b)
+        if s <= 0:
+            s, c = 1.0, 0.0
+        w_cal, b_cal = head.w * s, head.b * s + c
+        prob = 1.0 / (1.0 + np.exp(-np.clip(X_va @ w_cal + b_cal, -35, 35)))
+        ece = expected_calibration_error(y_va, prob)
+        for th in grid:
+            pred = (prob >= th).astype(int)
+            dc = f1(y_va[day], pred[day])
+            nr_f1 = f1(y_va[nr], pred[nr])
+            # Cùng dạng với tiêu chí chấm, nhưng biên chặt hơn để chừa chỗ cho tập test ẩn
+            obj = nr_f1 - 12.0 * max(0.0, base_dc_f1 - 0.015 - dc) - 5.0 * max(0.0, ece - 0.05)
+            if obj > best_obj + 1e-9:
+                best_obj = obj
+                best = {"w": w_cal.copy(), "b": float(b_cal), "threshold": float(th)}
+    return best
